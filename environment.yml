@@ -1,0 +1,41 @@
+name: intuit-hackathon-202606-py311
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  # scientific stack via conda for better native ARM Mac builds
+  - numpy>=1.26
+  - pandas>=2.2
+  - scipy>=1.12
+  - statsmodels>=0.14
+  - matplotlib>=3.8
+  - seaborn>=0.13
+  - scikit-learn>=1.4
+  - jupyter
+  - ipykernel
+  - pip
+
+  - pip:
+    # ML / boosting
+    - lightgbm>=4.3
+    - xgboost>=2.0
+    # survival analysis
+    - lifelines>=0.28
+    # hyperparameter search
+    - optuna>=3.6
+    - hyperopt>=0.2.7
+    # feature selection
+    - mlxtend>=0.23
+    # conformal prediction
+    - mapie>=0.8
+    # explainability
+    - shap>=0.44
+    # binning
+    - optbinning>=0.19
+    # visualisation
+    - plotly>=5.20
+    # install both packages as editable from this repo
+    - -e .
