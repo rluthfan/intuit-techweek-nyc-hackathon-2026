@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creditml"
+version = "0.1.0"
+description = "Reusable credit risk ML toolkit (+ SMB underwriting application)"
+requires-python = ">=3.11"
+dependencies = [
+    # core scientific stack
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.12",
+    "statsmodels>=0.14",
+    # ML
+    "scikit-learn>=1.4",
+    "lightgbm>=4.3",
+    "xgboost>=2.0",
+    # survival analysis
+    "lifelines>=0.28",
+    # hyperparameter search
+    "optuna>=3.6",
+    "hyperopt>=0.2.7",
+    # feature selection
+    "mlxtend>=0.23",
+    # conformal prediction
+    "mapie>=0.8",
+    # explainability
+    "shap>=0.44",
+    # binning (optional — used by preprocess_binning)
+    "optbinning>=0.19",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyter",
+    "ipykernel",
+    "plotly>=5.20",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["creditml*", "smb_underwriting*"]
