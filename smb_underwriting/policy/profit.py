@@ -153,14 +153,22 @@ def make_decisions(
     predicted_pd: np.ndarray,
     amounts: np.ndarray,
     avg_days_to_default: float,
-    avg_recovery_amount: float | np.ndarray = 0.0,
+    avg_recovery_rate: float = 0.0,
+    avg_recovery_amount: float | np.ndarray | None = None,
     apr: float = APR,
     term_days: int = LOAN_TERM_DAYS,
 ) -> np.ndarray:
     """Approve (1) or decline (0) each applicant based on expected NPV > 0.
 
+    Prefer avg_recovery_rate (fraction of amount) over avg_recovery_amount (flat
+    dollar average).  A flat dollar average distorts break-even thresholds for
+    loans far from the portfolio mean — small loans look artificially profitable
+    to default because the fixed recovery swamps the small principal.
+
     Returns np.ndarray of int (0 or 1), shape (n,).
     """
+    if avg_recovery_amount is None:
+        avg_recovery_amount = avg_recovery_rate * amounts
     threshold = approval_threshold(
         amounts, avg_days_to_default, avg_recovery_amount, apr, term_days
     )
